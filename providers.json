@@ -1,0 +1,158 @@
+{
+  "providers": {
+    "claude": {
+      "name": "Claude",
+      "company": "Anthropic",
+      "icon": "🧠",
+      "baseUrl": "https://claude.ai",
+      "newChatUrl": "https://claude.ai/new",
+      "loginUrlPattern": "login|signin|auth",
+      "chatUrlPattern": "claude.ai/chat|claude.ai/new",
+      "challengeSelectors": ["#challenge-form", ".cf-turnstile", "[data-sitekey]"],
+      "selectors": {
+        "input": ["div[contenteditable='true']", "div.ProseMirror"],
+        "sendBtn": ["button[aria-label*='Send']", "button[data-testid*='send']"],
+        "responseContainer": [".font-claude-message", "article"],
+        "streamingIndicator": ["[data-is-streaming='true']"],
+        "modelSelector": ["button[aria-label*='model']", "[data-testid='model-switcher']"],
+        "inputType": "contenteditable"
+      },
+      "streamEndpointPattern": "/api/organizations/",
+      "streamTextPath": "completion",
+      "responseStrategy": "fetch-intercept",
+      "models": [
+        {"id":"claude-haiku","label":"Claude Haiku","tier":"fast","thinkingMode":"standard","selectorLabel":"Haiku","complexityMatch":["simple"],"strengths":["speed","formatting"],"description":"Fast drafting and formatting."},
+        {"id":"claude-sonnet","label":"Claude Sonnet","tier":"mid","thinkingMode":"auto","selectorLabel":"Sonnet","complexityMatch":["medium","complex"],"strengths":["analysis","coding"],"description":"Balanced reasoning and coding."},
+        {"id":"claude-opus","label":"Claude Opus","tier":"high","thinkingMode":"deep","selectorLabel":"Opus","complexityMatch":["complex","critical"],"strengths":["architecture","long-form"],"description":"Deep analysis and architecture work."}
+      ]
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "company": "OpenAI",
+      "icon": "🤖",
+      "baseUrl": "https://chatgpt.com",
+      "newChatUrl": "https://chatgpt.com/",
+      "loginUrlPattern": "login|signin|auth",
+      "chatUrlPattern": "chatgpt.com|chat.openai.com",
+      "challengeSelectors": ["#challenge-form", ".cf-turnstile", "[data-sitekey]"],
+      "selectors": {
+        "input": ["textarea", "div[contenteditable='true']"],
+        "sendBtn": ["button[data-testid='send-button']", "button[aria-label*='Send']"],
+        "responseContainer": ["article", "[data-message-author-role='assistant']"],
+        "streamingIndicator": ["[data-testid='stop-button']"],
+        "modelSelector": ["button[data-testid='model-switcher-dropdown-button']", "button[aria-haspopup='menu']"],
+        "inputType": "textarea"
+      },
+      "streamEndpointPattern": "/backend-api/",
+      "streamTextPath": "choices.0.delta.content",
+      "streamDoneSignal": "[DONE]",
+      "wsEndpointPattern": "/backend-api/conversation",
+      "wsStreamTextPath": "choices.0.delta.content",
+      "wsFinishReasonPath": "choices.0.finish_reason",
+      "responseStrategy": "fetch-intercept",
+      "models": [
+        {"id":"gpt-4o-mini","label":"GPT-4o mini","tier":"fast","thinkingMode":"standard","selectorLabel":"4o mini","complexityMatch":["simple"],"strengths":["speed","formatting"],"description":"Fast, lightweight responses."},
+        {"id":"gpt-4.1","label":"GPT-4.1","tier":"mid","thinkingMode":"auto","selectorLabel":"GPT-4.1","complexityMatch":["medium","complex"],"strengths":["coding","analysis"],"description":"General-purpose strong reasoning."},
+        {"id":"o3","label":"o3","tier":"high","thinkingMode":"deep","selectorLabel":"o3","complexityMatch":["complex","critical"],"strengths":["deep-reasoning"],"description":"Deep reasoning for difficult tasks."}
+      ]
+    },
+    "gemini": {
+      "name": "Gemini",
+      "company": "Google",
+      "icon": "✨",
+      "baseUrl": "https://gemini.google.com",
+      "newChatUrl": "https://gemini.google.com/app",
+      "loginUrlPattern": "accounts.google.com|signin",
+      "chatUrlPattern": "gemini.google.com/app",
+      "selectors": {
+        "input": ["rich-textarea div[contenteditable='true']", "div[contenteditable='true']"],
+        "sendBtn": ["button[aria-label*='Send']"],
+        "responseContainer": ["message-content", ".response-content"],
+        "streamingIndicator": [".loading-shimmer", "mat-progress-bar"],
+        "modelSelector": ["button[aria-label*='model']"],
+        "inputType": "contenteditable"
+      },
+      "responseStrategy": "dom-observe",
+      "domObserveBuffer": 1200,
+      "models": [
+        {"id":"gemini-flash","label":"Gemini Flash","tier":"fast","thinkingMode":"standard","selectorLabel":"Flash","complexityMatch":["simple"],"strengths":["speed"],"description":"Fast execution."},
+        {"id":"gemini-pro","label":"Gemini Pro","tier":"high","thinkingMode":"deep","selectorLabel":"Pro","complexityMatch":["complex","critical"],"strengths":["long-context","multimodal"],"description":"Large-context reasoning."}
+      ]
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "company": "Perplexity",
+      "icon": "🔎",
+      "baseUrl": "https://www.perplexity.ai",
+      "newChatUrl": "https://www.perplexity.ai",
+      "loginUrlPattern": "login|signin",
+      "chatUrlPattern": "perplexity.ai",
+      "selectors": {
+        "input": ["textarea", "div[contenteditable='true']"],
+        "sendBtn": ["button[aria-label*='Submit']", "button[aria-label*='Send']"],
+        "responseContainer": ["main article"],
+        "streamingIndicator": [".animate-pulse"],
+        "modelSelector": ["button[aria-haspopup='menu']"],
+        "inputType": "textarea"
+      },
+      "streamEndpointPattern": "/api/",
+      "streamTextPath": "text",
+      "responseStrategy": "fetch-intercept",
+      "models": [{"id":"sonar","label":"Sonar","tier":"mid","thinkingMode":"auto","selectorLabel":"Sonar","complexityMatch":["medium","complex"],"strengths":["research","citations"],"description":"Web-grounded research."}]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "company": "DeepSeek",
+      "icon": "📐",
+      "baseUrl": "https://chat.deepseek.com",
+      "newChatUrl": "https://chat.deepseek.com",
+      "loginUrlPattern": "login|signin",
+      "chatUrlPattern": "chat.deepseek.com",
+      "selectors": {
+        "input": ["textarea", "div[contenteditable='true']"],
+        "sendBtn": ["button[type='submit']"],
+        "responseContainer": ["article"],
+        "streamingIndicator": [".typing"],
+        "modelSelector": ["button[aria-haspopup='menu']"],
+        "inputType": "textarea"
+      },
+      "streamEndpointPattern": "/api/",
+      "streamTextPath": "choices.0.delta.content",
+      "responseStrategy": "fetch-intercept",
+      "models": [{"id":"deepseek-r1","label":"DeepSeek R1","tier":"high","thinkingMode":"deep","selectorLabel":"DeepSeek R1","complexityMatch":["complex","critical"],"strengths":["math","algorithms"],"description":"Formal reasoning and algorithms."}]
+    },
+    "grok": {
+      "name": "Grok",
+      "company": "xAI",
+      "icon": "⚡",
+      "baseUrl": "https://grok.com",
+      "newChatUrl": "https://grok.com",
+      "loginUrlPattern": "login|signin|x.com/i/flow/login",
+      "chatUrlPattern": "grok.com|x.com/i/grok",
+      "selectors": {
+        "input": ["textarea", "div[contenteditable='true']"],
+        "sendBtn": ["button[aria-label*='Send']"],
+        "responseContainer": ["article"],
+        "streamingIndicator": [".animate-pulse"],
+        "modelSelector": ["button[aria-haspopup='menu']"],
+        "inputType": "textarea"
+      },
+      "streamEndpointPattern": "/api/",
+      "streamTextPath": "text",
+      "responseStrategy": "fetch-intercept",
+      "models": [{"id":"grok-3","label":"Grok 3","tier":"high","thinkingMode":"deep","selectorLabel":"Grok 3","complexityMatch":["complex","critical"],"strengths":["social","realtime"],"description":"Realtime social context reasoning."}]
+    }
+  },
+  "complexityTiers": {
+    "simple": {"label":"Simple","recommendedModelTier":"fast","maxResponseTimeSeconds":30},
+    "medium": {"label":"Medium","recommendedModelTier":"mid","maxResponseTimeSeconds":90},
+    "complex": {"label":"Complex","recommendedModelTier":"high","maxResponseTimeSeconds":180},
+    "critical": {"label":"Critical","recommendedModelTier":"high","maxResponseTimeSeconds":300}
+  },
+  "_globalConfig": {
+    "contextCharThreshold": 15000,
+    "compressionModelPreference": "fast",
+    "compressionPrompt": "Condense the following content while preserving all key facts, conclusions, open issues, and decisions. Return a dense, structured summary suitable as context for another AI agent.\n\n{CONTENT}",
+    "storageWarningThresholdBytes": 8388608
+  }
+}

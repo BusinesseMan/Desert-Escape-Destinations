@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Agent AI Playground</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:13px; background:#0C0C12; color:#E2E2F0; }
+    header { position:fixed; top:0; left:0; right:0; height:44px; display:flex; align-items:center; justify-content:space-between; background:#13131F; border-bottom:1px solid #1E1E2E; padding:0 12px; }
+    #content { padding:56px 12px 40px; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .card { background:#13131F; border:1px solid #1E1E2E; border-radius:8px; padding:10px; margin-bottom:10px; }
+    textarea,input,button,select { width:100%; box-sizing:border-box; background:#13131F; color:#E2E2F0; border:1px solid #1E1E2E; border-radius:6px; padding:8px; }
+    button { cursor:pointer; background:#5B5BD6; border:0; font-weight:600; }
+    .row { display:flex; gap:8px; }
+    .row button { flex:1; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; }
+    #statusbar { position:fixed; left:0; right:0; bottom:0; height:28px; border-top:1px solid #1E1E2E; background:#0A0A10; display:flex; align-items:center; padding:0 10px; color:#888; }
+    .mono { white-space:pre-wrap; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Multi-Agent AI</strong>
+    <button id="stopBtn" style="width:auto;background:#7f1d1d">Stop</button>
+  </header>
+
+  <main id="content">
+    <section id="screen-setup" class="screen">
+      <div class="card">
+        <h3>Setup Wizard</h3>
+        <label>Orchestrator Provider</label>
+        <select id="orchestratorProvider"></select>
+        <label>Orchestrator Model</label>
+        <select id="orchestratorModel"></select>
+        <button id="saveSetup">Save Setup</button>
+      </div>
+    </section>
+
+    <section id="screen-chat" class="screen">
+      <div id="chatFeed" class="card" style="min-height:220px;max-height:320px;overflow:auto"></div>
+      <textarea id="chatInput" rows="4" placeholder="Describe your goal..."></textarea>
+      <button id="sendChat">Send</button>
+    </section>
+
+    <section id="screen-plan" class="screen">
+      <div class="card">
+        <h3 id="planSummary"></h3>
+        <div id="planAgents"></div>
+        <div class="row">
+          <button id="requestChanges" style="background:#374151">Request Changes</button>
+          <button id="approvePlan">Approve Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-live" class="screen">
+      <div id="fleet" class="card"></div>
+      <div class="card">
+        <div id="liveAgent">Waiting...</div>
+        <div id="liveText" class="mono" style="min-height:120px"></div>
+      </div>
+      <textarea id="approvalText" rows="5"></textarea>
+      <button id="approveStep">Approve and Continue</button>
+    </section>
+
+    <section id="screen-complete" class="screen">
+      <div class="card">
+        <h3>Workflow Complete</h3>
+        <div id="synthesis" class="mono"></div>
+        <button id="exportMd">Export .md</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="statusbar">Ready.</div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
